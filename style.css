@@ -1,0 +1,233 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Microsoft YaHei", sans-serif;
+  }
+
+/* ===== 浅色模式 ===== */
+:root {
+--bg: linear-gradient(135deg,#eef2ff,#f8f9ff,#ede9fe);
+--sidebar: rgba(255,255,255,0.85);
+--text: #2b2f3a;
+--gray: #8a90a2;
+--border: #e3e6f0;
+--primary: #7c8cff;
+--primary-light: rgba(124,140,255,0.15);
+}
+
+/* ===== 深色模式（已优化，不再发灰）===== */
+body.dark {
+--bg: linear-gradient(135deg,#1a1f35,#232946,#2f3566);
+--sidebar: rgba(35,41,70,0.75);
+--text: #e5e7eb;
+--gray: #9ca3af;
+--border: rgba(255,255,255,0.08);
+--primary: #8b5cf6;
+--primary-light: rgba(139,92,246,0.15);
+}
+
+html, body {
+height: 100%;
+background: var(--bg);
+color: var(--text);
+transition: 0.3s;
+}
+
+/* ===== 布局 ===== */
+.app-container {
+display: flex;
+height: 100vh;
+}
+
+/* ===== 侧边栏 ===== */
+.sidebar {
+width: 280px;
+padding: 20px;
+background: var(--sidebar);
+backdrop-filter: blur(20px);
+border-right: 1px solid var(--border);
+}
+
+/* 标题 */
+.site-title {
+font-size: 18px;
+font-weight: bold;
+color: var(--primary);
+}
+
+.site-subtitle {
+font-size: 12px;
+color: var(--gray);
+}
+
+/* 分组标题 */
+.section-title {
+font-size: 13px;
+margin: 12px 0;
+color: var(--gray);
+}
+
+/* ===== 标签 ===== */
+.tag-group {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.tag {
+flex: 1 1 45%;
+text-align: center;
+padding: 6px 0;
+border-radius: 8px;
+background: var(--primary-light);
+color: var(--primary);
+font-size: 12px;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.tag:hover {
+background: var(--primary);
+color: #fff;
+}
+
+/* ===== 按钮 ===== */
+.sidebar-btn {
+width: 100%;
+padding: 10px;
+margin-bottom: 10px;
+border-radius: 10px;
+border: none;
+background: linear-gradient(135deg,#7c8cff,#a78bfa);
+color: #fff;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.sidebar-btn:hover {
+transform: translateY(-2px);
+}
+
+.sidebar-mini-btn {
+width: 100%;
+padding: 8px;
+margin: 5px 0;
+border-radius: 8px;
+border: 1px solid var(--border);
+background: rgba(255,255,255,0.6);
+color: var(--text);
+cursor: pointer;
+transition: 0.2s;
+}
+
+.sidebar-mini-btn:hover {
+background: linear-gradient(135deg,#7c8cff,#a78bfa);
+color: #fff;
+}
+
+/* ===== 聊天区 ===== */
+.chat-main {
+flex: 1;
+padding: 20px;
+}
+
+/* 🔥 去掉灰底块感 */
+.chat-box {
+height: 100%;
+background: transparent;
+border: none;
+display: flex;
+flex-direction: column;
+}
+
+.messages {
+flex: 1;
+padding: 20px;
+overflow-y: auto;
+background: transparent;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+/* ===== 消息气泡（关键优化）===== */
+.message {
+max-width: 75%;
+padding: 14px 18px;
+border-radius: 16px;
+}
+
+/* 用户气泡 */
+.message.user {
+align-self: flex-end;
+background: linear-gradient(135deg,#7c8cff,#a78bfa);
+color: #fff;
+}
+
+/* AI气泡 */
+.message.ai {
+align-self: flex-start;
+background: rgba(255,255,255,0.08);
+border: 1px solid var(--border);
+color: var(--text);
+}
+
+/* 深色模式 AI气泡 */
+body.dark .message.ai {
+background: rgba(255,255,255,0.06);
+border: 1px solid rgba(255,255,255,0.08);
+color: #e5e7eb;
+}
+
+/* ===== 输入区 ===== */
+.input-bar {
+display: flex;
+padding: 16px;
+gap: 10px;
+border-top: 1px solid var(--border);
+}
+
+/* 输入框 */
+#user-input {
+flex: 1;
+padding: 12px;
+border-radius: 16px;
+border: 1px solid var(--border);
+background: #fff;
+color: #000;
+}
+
+/* 深色输入框 */
+body.dark #user-input {
+background: #2a2f4a;
+color: #fff;
+border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* 发送按钮 */
+.send-btn {
+padding: 12px 20px;
+border-radius: 16px;
+border: none;
+background: linear-gradient(135deg,#7c8cff,#a78bfa);
+color: #fff;
+cursor: pointer;
+}
+
+.send-btn:hover {
+opacity: 0.9;
+}
+/* ===== AI消息增强（轻微版）===== */
+.message.ai {
+white-space: normal;
+line-height: 1.7;
+font-size: 14px;
+}
+
+/* 标题高亮 */
+.message.ai strong {
+color: #7c8cff;
+font-weight: 600;
+}
+
